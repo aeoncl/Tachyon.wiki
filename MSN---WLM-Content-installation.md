@@ -8,48 +8,47 @@ In its days, MSN allowed users to purchase content (winks, emoticons…) through
 ## MsgrConfig.xml file
 Theses purchase menus are configured in the msgrconfig xml file
 
-`. . .
-<LocalizedConfig>
-<DynamicContent>
-<mixed>
-<winks2>
-<providersiteid>60971</providersiteid>
-<providerurl>http://127.0.0.1:8080/winks/index.html</providerurl>
-<slots>
-<URL id="1">http://127.0.0.1:8080/winks/menuitem.xml</URL>
-<URL id="2">http://127.0.0.1:8080/winks/menuitem.xml</URL>
-<URL id="3">http://127.0.0.1:8080/winks/menuitem.xml</URL>
-<URL id="4">http://127.0.0.1:8080/winks/menuitem.xml</URL>
-<URL id="5">http://127.0.0.1:8080/winks/menuitem.xml</URL>
-<URL id="6">http://127.0.0.1:8080/winks/menuitem.xml</URL>
-<URL id="7">http://127.0.0.1:8080/winks/menuitem.xml</URL>
-<URL id="8">http://127.0.0.1:8080/winks/menuitem.xml</URL>
-</slots>
-</winks2>
-</mixed>
-</DynamicContent>
-</LocalizedConfig>
-. . .
-`
+    . . .
+    <LocalizedConfig>
+        <DynamicContent>
+            <mixed>
+                <winks2>
+                    <providersiteid>60971</providersiteid>
+                    <providerurl>http://127.0.0.1:8080/winks/index.html</providerurl>
+                    <slots>
+                        <URL id="1">http://127.0.0.1:8080/winks/menuitem.xml</URL>
+                        <URL id="2">http://127.0.0.1:8080/winks/menuitem.xml</URL>
+                        <URL id="3">http://127.0.0.1:8080/winks/menuitem.xml</URL>
+                        <URL id="4">http://127.0.0.1:8080/winks/menuitem.xml</URL>
+                        <URL id="5">http://127.0.0.1:8080/winks/menuitem.xml</URL>
+                        <URL id="6">http://127.0.0.1:8080/winks/menuitem.xml</URL>
+                        <URL id="7">http://127.0.0.1:8080/winks/menuitem.xml</URL>
+                        <URL id="8">http://127.0.0.1:8080/winks/menuitem.xml</URL>
+                    </slots>
+                </winks2>
+            </mixed>
+        </DynamicContent>
+    </LocalizedConfig>
+    . . .
 
 The hostname of the content provider must be in the TrustedDomains section of the file or the 
 content won’t install.
 
-`<TrustedDomains>
-<domain name="127.0.0.1" />
-</TrustedDomains>`
+    <TrustedDomains>
+        <domain name="127.0.0.1" />
+    </TrustedDomains>
 
 ## MenuItem
 Each « Featured Wink » has its own menuitem.xml :
 
-`<?xml version="1.0" encoding="UTF-8" ?>
-<msnmenuitem version="1.0">
-<thumburl>http://127.0.0.1:8080/winks/thumbnail.png</thumburl>
-<displaytext>Super ugly wink</displaytext>
-<clickurl>http://127.0.0.1:8080/winks/index.html</clickurl>
-<clicktrackurl>http://127.0.0.1:8080/winks/index.html</clicktrackurl>
-<siteid>60971</siteid>
-</msnmenuitem`
+    <?xml version="1.0" encoding="UTF-8"?>
+    <msnmenuitem version="1.0">
+        <thumburl>http://127.0.0.1:8080/winks/thumbnail.png</thumburl>
+        <displaytext>Super ugly wink</displaytext>
+        <clickurl>http://127.0.0.1:8080/winks/index.html</clickurl>
+        <clicktrackurl>http://127.0.0.1:8080/winks/index.html</clicktrackurl>
+        <siteid>60971</siteid>
+    </msnmenuitem>
 
 Note that the site id is identical from the providersiteid from the winks2 section in msgrconfig
 When you click on one of those purchased buttons, a sha1auth request is sent to ask for a redirect to 
@@ -59,31 +58,29 @@ the clickurl
 The installation of MSN Content is achieved by calling a COM object (**MessengerContentInstaller**),
 From my testing it’s only available in the context of a web page opened from MSN
 
-`<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-"http://www.w3.org/TR/html4/loose.dtd">
-<html>
-<head>
-<title>Super Content Installer 3000</title>
-<meta charset="UTF-8">
-</head>
-<body>
-<object id="MessengerContentInstaller" height="0" width="0"
-classid="clsid:F06608C7-1874-4EEA-B3B2-DF99EBB144B8"
-codetype="application/x-oleobject" VIEWASTEXT> </object>
-<h1>Super Content Installer 3000</h1>
-<button
-onclick="InstallContent('http\:\/\/127.0.0.1:8080\/winks\/wink.mco')">INSTALL<
-/button>
-<script language="jscript">
-function InstallContent(strURL) {
-MessengerContentInstaller.InstallContent(strURL);
-}
-</script>
-</body>
-</html>
-`
+    <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+    <html>
+    
+    <head>
+        <title>Super Content Installer 3000</title>
+        <meta charset="UTF-8">
+    </head>
+    
+    <body>
+        <object id="MessengerContentInstaller" height="0" width="0" classid="clsid:F06608C7-1874-4EEA-B3B2-DF99EBB144B8"
+            codetype="application/x-oleobject" VIEWASTEXT> </object>
+        <h1>Super Content Installer 3000</h1>
+        <button onclick="InstallContent('http\:\/\/127.0.0.1:8080\/winks\/wink.mco')">INSTALL< /button>
+                <script language="jscript">
+                    function InstallContent(strURL) {
+                        MessengerContentInstaller.InstallContent(strURL);
+                    }
+                </script>
+    </body>
+    
+    </html>
 
-The **MessengerContentInstaller **COM is referenced through the Object element. It has a method
+The **MessengerContentInstaller** COM is referenced through the Object element. It has a method
 InstallContent that takes as parameter a string url pointing to a .mco file (i only tested with .mcos
 but maybe other file formats are supported)
 
