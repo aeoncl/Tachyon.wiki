@@ -44,3 +44,5 @@ The **passportsha1auth** URL is constructed in the following way and it's fully 
 
 ![image](https://github.com/aeoncl/Tachyon/assets/48886723/d1895ca1-facc-4de6-80a9-9e16398a6262)
 
+  if not, the URL is just fetched from the **ppcrlconfig.dll**
+
