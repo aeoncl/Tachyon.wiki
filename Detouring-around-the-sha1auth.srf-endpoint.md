@@ -34,7 +34,7 @@ Those URLs come from the **MsgrConfig.xml** config file and they have two proper
 
 When you click in the GUI, before letting you access that URL, it will force you to go through the _/ppsercure/sha1auth.srf_ endpoint. 
 
-Since the urls are not really patched, but the syscalls that make http request on behalf of WLM are detoured. When WLM opens an URL externally through Internet Explorer, it's using the default **passportsha1auth** from **ppcrlconfig.dll**. (**login.live.com**)
+Since the URLs are not really patched but the syscalls that make http requests on behalf of WLM are detoured, when WLM opens an URL externally through Internet Explorer, it's using the default **passportsha1auth** from **ppcrlconfig.dll**. (**login.live.com**)
 
 So that makes all the secured URLs from the GUI dead links basically. which is sad :( press F
 
