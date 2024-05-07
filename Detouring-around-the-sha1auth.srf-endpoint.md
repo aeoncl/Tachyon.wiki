@@ -95,6 +95,11 @@ We have multiple options to achieve this:
 The easiest way to achieve this is to serve our own ppcrlconfig.bin and bypass it's security checks.
 This can be done with a [static patch](https://github.com/aeoncl/Tachyon/wiki/WLM-2009-(14.0)-Login-SSO-URL-retrieving-flow) or via Detouring.
 
+The two things we need to detour are: 
+
+-WinVerifyTrustEx, for the signature checks
+-RegQueryValueExW, for patching the ppcrlconfig.bin URL stored in **HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\IdentityCRL\Environment\Production**
+
 
 
 
