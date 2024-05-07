@@ -133,6 +133,8 @@ If we override this function, we can create our own sha1 URL.
 
 There are some drawbacks here, if we create an output string that points outides of msidcrl40's memory range, we get a beautiful crash, so we are limited by the size of the default URL that's in ppcrlconfig.dll, created by the original call to GetWebAuthUrlEx
 
+If what we are trying to write with wcscpy is bigger than the original URL, we get a beautiful crash. (https://login.live.com/ppsecure/sha1auth.srf?lc=2060)
+
 ```c++
 HRESULT __stdcall hook_GetWebAuthUrlEx(VOID* hExternalIdentity, IDCRL_WEBAUTHOPTION dwFlags, LPCWSTR szTargetServiceUrl, LPCWSTR wszServicePolicy, LPCWSTR wszAdditionalPostParams, LPCWSTR* pszSHA1UrlOut, LPCWSTR* pszSHA1PostDataOut)
 {
