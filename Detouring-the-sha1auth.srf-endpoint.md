@@ -32,5 +32,7 @@ When you click in the GUI, before letting you access that URL, it will force you
 
 Since the urls are not really patched, but the syscalls that make http request on behalf of WLM are detoured. When WLM opens an URL externally through Internet Explorer, it's using the default **passportsha1auth** from **ppcrlconfig.dll**. (**login.live.com**)
 
+So that makes all the secured URLs from the GUI dead links basically. which is sad :( press F
+
 
 
