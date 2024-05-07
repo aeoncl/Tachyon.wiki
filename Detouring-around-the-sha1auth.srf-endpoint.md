@@ -120,7 +120,25 @@ long WINAPI hook_WinVerifyTrustEx(HWND hwnd, GUID* pgActionID, WINTRUST_DATA* pW
 
 LSTATUS WINAPI hook_RegQueryValueExW(HKEY hkey, LPCWSTR lpValueName, LPDWORD lpReserved, LPDWORD lpType, LPBYTE lpData, LPDWORD lpcbData)
 {
-    //TODO
+  LSTATUS result = og_RegQueryValueExW(hkey, lpValueName, lpReserved, lpType, lpData, lpcbData);
+
+    if (wcscmp(lpValueName, L"RemoteFile") == 0) {
+      if (lpData == nullptr && lpcbData != nullptr) {
+        //Return the length of data;
+        *lpcbData = ((wcslen(L"http://127.0.0.1:8080/PPCRLconfig.srf") + 1) * sizeof(wchar_t)) + 20;
+        LOGGER->Log("Override reg string length: %d", *lpcbData);
+        return ERROR_SUCCESS;
+       }
+       else if (lpData != nullptr && lpcbData != nullptr) {
+         //return data;
+         wcscpy_s((wchar_t*)lpData, *lpcbData, L"http://127.0.0.1:8080/PPCRLconfig.srf");
+         *lpcbData = ((wcslen(L"http://127.0.0.1:8080/PPCRLconfig.srf") + 1) * sizeof(wchar_t));
+         LOGGER->Log(L"Override reg string data: %s", (wchar_t*)lpData);
+         return ERROR_SUCCESS;
+      }
+    }
+
+    return result;
 }
 ```
 
