@@ -97,8 +97,8 @@ This can be done with a [static patch](https://github.com/aeoncl/Tachyon/wiki/WL
 
 The two things we need to detour are: 
 
--WinVerifyTrustEx, for the signature checks
--RegQueryValueExW, for patching the ppcrlconfig.bin URL stored in **HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\IdentityCRL\Environment\Production**
+- WinVerifyTrustEx, for the signature checks
+- RegQueryValueExW, for patching the ppcrlconfig.bin URL stored in **HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\IdentityCRL\Environment\Production**
 
 
 
