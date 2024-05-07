@@ -164,6 +164,18 @@ HRESULT __stdcall hook_GetWebAuthUrlEx(VOID* hExternalIdentity, IDCRL_WEBAUTHOPT
 
 ```
 
+The advantages of this approeach is that you have no client side modifications to do apart of updating your detouring dll.
+
+# Detour the registry calls to the ExtendedProperties
+
+This will only work if the ExtendedProperties for this Passport User exist in the registry (or if we detour the various registry functions to pretend it exists)
+
+HKEY_CURRENT_USER\Software\Microsoft\IdentityCRL\UserExtendedProperties\emailaddr\ppstshost
+
+This gets rid of the length drawback of the last method, but introduces new problems. You cannot override the url scheme this way (http/https) so a mix of both approaches would be possible for that.
+
+
+
 
 
 
