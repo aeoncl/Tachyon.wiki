@@ -30,7 +30,7 @@ Those URLs come from the **MsgrConfig.xml** config file and they have two proper
 
 When you click in the GUI, before letting you access that URL, it will force you to go through the _/ppsercure/sha1auth.srf_ endpoint. 
 
-And since the urls are not really patched, but the syscalls that make http request on behalf of WLM are detoured. When WLM opens an URL externally through Internet Explorer, it's using the default url from ppcrlconfig.dll. (**login.live.com**)
+Since the urls are not really patched, but the syscalls that make http request on behalf of WLM are detoured. When WLM opens an URL externally through Internet Explorer, it's using the default url from ppcrlconfig.dll. (**login.live.com**)
 
 
 
