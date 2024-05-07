@@ -34,5 +34,6 @@ Since the urls are not really patched, but the syscalls that make http request o
 
 So that makes all the secured URLs from the GUI dead links basically. which is sad :( press F
 
+# Anatomy of the passportsha1auth URL
 
 
