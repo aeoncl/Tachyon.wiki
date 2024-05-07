@@ -146,9 +146,9 @@ HRESULT __stdcall hook_GetWebAuthUrlEx(VOID* hExternalIdentity, IDCRL_WEBAUTHOPT
 	size_t startPathIndex = proxyUrlFilled.find('/', 8);
 
 	std::wstring newUrl(L"http://");
-	newUrl.append(OVERRIDE_URL_W);
+	newUrl.append(L"127.0.0.1");
 	newUrl.append(L":");
-	newUrl.append(OVERRIDE_WEB_PORT_W);
+	newUrl.append(L"8080");
 
 	if (startPathIndex > 0) {
 		newUrl.append(proxyUrlFilled.substr(startPathIndex, -1));
