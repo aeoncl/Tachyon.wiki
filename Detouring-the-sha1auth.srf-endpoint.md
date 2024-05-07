@@ -9,6 +9,7 @@ If it's authorized, the server is gonna answer with a Location header and a 302 
 # GUI & URLs
 
 WLM's GUI has a lot of button that open up web pages. 
+
 For example, to manage your Circles, to change your profile and such.
 Those URLs come from the **MsgrConfig.xml** config file and they have two properties, the URL itself and a site-id: 
 
