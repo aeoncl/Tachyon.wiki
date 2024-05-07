@@ -170,7 +170,7 @@ HRESULT __stdcall hook_GetWebAuthUrlEx(VOID* hExternalIdentity, IDCRL_WEBAUTHOPT
 
 ```
 
-The advantages of this approeach is that you have no client side modifications to do other than updating your detouring dll.
+The advantages of this approach is that you have no client side modifications to do other than updating your detouring dll.
 
 # Detour the registry calls to the ExtendedProperties
 
