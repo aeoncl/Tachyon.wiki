@@ -27,4 +27,5 @@ Those URLs come from the **MsgrConfig.xml** config file and they have two proper
 ```
 
 When you click in the GUI, before letting you access that URL, it will force you to go through the _/ppsercure/sha1auth.srf_ endpoint.
+![image](https://github.com/aeoncl/Tachyon/assets/48886723/422ad154-932e-40cd-b8e6-50b590578fe4)
 
