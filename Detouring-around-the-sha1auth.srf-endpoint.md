@@ -36,8 +36,11 @@ So that makes all the secured URLs from the GUI dead links basically. which is s
 
 # Anatomy of the passportsha1auth URL
 
-The passportsha1auth URL is constructed in the following way and it's fully handled in the **msidcrl40.dll**: 
+The **passportsha1auth **URL is constructed in the following way and it's fully handled in the **msidcrl40.dll**: 
 
+ 1. When a passport first log-ins through WLM, if we ticked the checkbox to remember the profile, the sha1 domain and port will be stored in the passport user's **extendedProperties**: 
 
- 1. When a passport first log-ins through WLM, if ticked the checkbox to remember the profile, 
+**HKEY_CURRENT_USER\Software\Microsoft\IdentityCRL\UserExtendedProperties\email_addr**
+
+![image](https://github.com/aeoncl/Tachyon/assets/48886723/d1895ca1-facc-4de6-80a9-9e16398a6262)
 
