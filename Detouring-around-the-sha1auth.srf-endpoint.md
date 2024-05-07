@@ -95,12 +95,33 @@ We have multiple options to achieve this:
 The easiest way to achieve this is to serve our own ppcrlconfig.bin with the correct **passportsha1auth** and bypass it's security checks.
 This can be done with a [static patch](https://github.com/aeoncl/Tachyon/wiki/WLM-2009-(14.0)-Login-SSO-URL-retrieving-flow) or via Detouring.
 
+![image](https://github.com/aeoncl/Tachyon/assets/48886723/ca2e5b27-c6c0-49c1-9f7a-ada945229d4b)
+At the end of the string you patch, finish with 0d0a and by 20s until the XML closing tag
+
 The two things we need to detour are: 
 
 - WinVerifyTrustEx, for the signature checks
 - RegQueryValueExW, for patching the ppcrlconfig.bin URL stored in **HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\IdentityCRL\Environment\Production**
 
+```c++
 
+long WINAPI hook_WinVerifyTrustEx(HWND hwnd, GUID* pgActionID, WINTRUST_DATA* pWinTrustData) {
+
+    LOGGER->Log(L"WinVerifyTrustEx - pcwszFilePath: %s", pWinTrustData->pFile->pcwszFilePath);
+
+    if (wcsstr(pWinTrustData->pFile->pcwszFilePath, L"ppcrlconfig.dll") != nullptr || wcsstr(pWinTrustData->pFile->pcwszFilePath, L"msnmsgr.exe") != nullptr) {
+        LOGGER->Log("WinVerifyTrustEx - Bypass");
+        return ERROR_SUCCESS;
+    }
+
+    return og_WinVerifyTrustEx(hwnd, pgActionID, pWinTrustData);
+};
+
+LSTATUS WINAPI hook_RegQueryValueExW(HKEY hkey, LPCWSTR lpValueName, LPDWORD lpReserved, LPDWORD lpType, LPBYTE lpData, LPDWORD lpcbData)
+{
+    //TODO
+}
+```
 
 
 
