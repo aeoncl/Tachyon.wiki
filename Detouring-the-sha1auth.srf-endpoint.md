@@ -6,5 +6,23 @@ It takes as body an encoded string with multiple fields like token=blablablabla&
 
 If it's authorized, the server is gonna answer with a Location header and a 302 Found status code, this will cause a redirection to the desired URL.
 
+# GUI urls
+
+WLM's GUI has a lot of button that open up web pages. For example, to manage your Circles, to change your profile and such.
+Those URLs come from the **MsgrConfig.xml** config file and they have two properties, the URL itself and a site-id: 
+
+```xml
+<CirclesWeb 
+    General="http://127.0.0.1:8080/circle/cid-$CIRCLECID$/" General-SiteId="73625" 
+    Files="http://127.0.0.1:8080/circle/cid-$CIRCLECID$/files" Files-SiteId="250206" 
+    Photos="http://127.0.0.1:8080/circle/cid-$CIRCLECID$/photos" 
+    Photos-SiteId="250206" Disc="http://127.0.0.1:8080/circle/cid-$CIRCLECID$/discussions" 
+    Disc-SiteId="73625" Management="http://127.0.0.1:8080/circle/cid-$CIRCLECID$/options" 
+    Management-SiteId="73625" 
+    Membership="http://127.0.0.1:8080/circle/cid-$CIRCLECID$/membership" 
+    Membership-SiteId="73625" 
+    Leave="http://127.0.0.1:8080/circle/cid-$CIRCLECID$/leavegroup" Leave-SiteId="73625" />
+```
+
 
 
