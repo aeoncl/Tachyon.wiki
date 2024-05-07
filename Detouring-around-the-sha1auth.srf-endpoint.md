@@ -46,7 +46,7 @@ The **passportsha1auth** URL is constructed in the following way and it's fully 
 
   if not, the URL is just fetched from the **ppcrlconfig.dll**
 
- 2. When you click on a GUI element that opens a link like that, msnmsgr.exe calls the method **GetWebAuthUrlEx **from msidcrl40.dll. This method will construct the URL and the body of _/ppsercure/sha1auth.srf_ 
+ 2. When you click on a GUI element that opens a link like that, msnmsgr.exe calls the method **GetWebAuthUrlEx** from msidcrl40.dll. This method will construct the URL and the body of _/ppsercure/sha1auth.srf_ 
 
  3. We can see the whole inner workings of this function in the IDCRL logs:
 
