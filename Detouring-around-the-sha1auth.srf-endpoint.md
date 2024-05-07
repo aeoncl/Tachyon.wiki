@@ -127,6 +127,48 @@ At the end of the strings you patch, finish with 0d0a and by 20s until the XML c
 
 Note: **With this approach, all users will need to cleanup their %AppData%\Microsoft\IdentityCRL\Production and %ProgramData%\Microsoft\IdentityCRL\production folders.**
 
+# Detouring GetWebAuthUrlEx from msidcrl40.dll
+
+If we override this function, we can create our own sha1 URL.
+
+There are some drawbacks here, if we create an output string that points outides of msidcrl40's memory range, we get a beautiful crash, so we are limited by the size of the default URL that's in ppcrlconfig.dll, created by the original call to GetWebAuthUrlEx
+
+```c++
+typedef HRESULT(__stdcall* GetWebAuthUrlEx_type)(VOID* hExternalIdentity, IDCRL_WEBAUTHOPTION dwFlags, LPCWSTR szTargetServiceUrl, LPCWSTR wszServicePolicy, LPCWSTR wszAdditionalPostParams, LPCWSTR* pszSHA1UrlOut, LPCWSTR* pszSHA1PostDataOut);
+
+
+GetWebAuthUrlEx_type og_GetWebAuthUrlEx = nullptr;
+
+og_GetWebAuthUrlEx = (GetWebAuthUrlEx_type)DetourFindFunction("msidcrl40.dll", "GetWebAuthUrlEx");
+DetourAttach(&(PVOID&)og_GetWebAuthUrlEx, hook_GetWebAuthUrlEx);
+
+HRESULT __stdcall hook_GetWebAuthUrlEx(VOID* hExternalIdentity, IDCRL_WEBAUTHOPTION dwFlags, LPCWSTR szTargetServiceUrl, LPCWSTR wszServicePolicy, LPCWSTR wszAdditionalPostParams, LPCWSTR* pszSHA1UrlOut, LPCWSTR* pszSHA1PostDataOut)
+{
+	LOGGER->Log(L"GetWebAuthUrlEx: szTargetServiceUrl: %s wszServicePolicy: %s wszAdditionalPostParams: %s", szTargetServiceUrl, wszServicePolicy, wszAdditionalPostParams);
+	HRESULT result = og_GetWebAuthUrlEx(hExternalIdentity, dwFlags, szTargetServiceUrl, wszServicePolicy, wszAdditionalPostParams, pszSHA1UrlOut, pszSHA1PostDataOut);
+	if (result != 0) {
+		return result;
+	}
+
+	std::wstring proxyUrlFilled(*pszSHA1UrlOut);
+	size_t startPathIndex = proxyUrlFilled.find('/', 8);
+
+	std::wstring newUrl(L"http://");
+	newUrl.append(OVERRIDE_URL_W);
+	newUrl.append(L":");
+	newUrl.append(OVERRIDE_WEB_PORT_W);
+
+	if (startPathIndex > 0) {
+		newUrl.append(proxyUrlFilled.substr(startPathIndex, -1));
+	}
+
+	wcscpy((wchar_t*)*pszSHA1UrlOut, newUrl.c_str());
+
+	LOGGER->Log(L"GetWebAuthUrlEx: url: %s postData: %s", *pszSHA1UrlOut, *pszSHA1PostDataOut);
+	return ERROR_SUCCESS;
+}
+
+```
 
 
 
