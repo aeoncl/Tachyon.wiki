@@ -61,10 +61,13 @@ ResetExtendedError@singleidentity.cpp_3832
        +CSingleIdentity::GetServiceToken(ServiceURI='http://Passport.NET/tb')@singleidentity.cpp_1593
        -CSingleIdentity::GetServiceToken=0x0
 
+  //Trying to get the SSL port for this service through an old Passport/OneBox registry key.
+
        +GetOneBoxSSLPort(wstrHost=login.live.com)@clientconfig.cpp_3989
            Could not open passport registry key. 0x80070002@clientconfig.cpp_4008
        -GetOneBoxSSLPort=0x0
 
+  //Replacing URL from ppcrlconfig to url from user ExtendedProperties
        Changed Host Name from login.live.com to: 127.0.0.1:8080.@singleidentity.cpp_2571
        Final Web Auth URL is: https://127.0.0.1:8080/ppsecure/SHA1Auth.srf.@singleidentity.cpp_2604
        One Time Credential: token=[redacted]&ru=[redacted]
