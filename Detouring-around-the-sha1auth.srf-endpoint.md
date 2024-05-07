@@ -51,24 +51,33 @@ The **passportsha1auth** URL is constructed in the following way and it's fully 
  3. We can see the whole inner workings of this function in the IDCRL logs:
 
 ```
-  +IDCRL::GetWebAuthUrlEx(hExternalIdentity=0x2f180b8, dwFlags=0x0, szTargetServiceUrl=(null), szServicePolicy='?id=73625',szAdditionalPostParams=id=73625&ru=http%3A%2F%2F127.0.0.1%3A8080%2Fcircle%2Fcid-0009000000000001%2F&js=yes)@ppcrl.cpp_897
-  GetIdentityFromExternalHandle mapped external identity 0x2f180b8 to 0x2f180b8.@identitystore.cpp_289
-  ResetExtendedError@singleidentity.cpp_3832
++IDCRL::GetWebAuthUrlEx(hExternalIdentity=0x2f180b8, dwFlags=0x0, szTargetServiceUrl=(null), szServicePolicy='?id=73625',szAdditionalPostParams=id=73625&ru=http%3A%2F%2F127.0.0.1%3A8080%2Fcircle%2Fcid-0009000000000001%2F&js=yes)@ppcrl.cpp_897
+
+GetIdentityFromExternalHandle mapped external identity 0x2f180b8 to 0x2f180b8.@identitystore.cpp_289
+ResetExtendedError@singleidentity.cpp_3832
+
    +CSingleIdentity::GetOneTimeCredential(dwFlags=0x0, wcszTarget=(null), wcszPolicy=?id=73625, wcszAdditionalParams=id=73625&ru=http%3A%2F%2F127.0.0.1%3A8080%2Fcircle%2Fcid-0009000000000001%2F&js=yes)@singleidentity.cpp_2249
-    +CSingleIdentity::GetServiceToken(ServiceURI='http://Passport.NET/tb')@singleidentity.cpp_1593
-    -CSingleIdentity::GetServiceToken=0x0
-    +GetOneBoxSSLPort(wstrHost=login.live.com)@clientconfig.cpp_3989
-    Could not open passport registry key. 0x80070002@clientconfig.cpp_4008
-    -GetOneBoxSSLPort=0x0
-   Changed Host Name from login.live.com to: 127.0.0.1:8080.@singleidentity.cpp_2571
-   Final Web Auth URL is: https://127.0.0.1:8080/ppsecure/SHA1Auth.srf.@singleidentity.cpp_2604
-   One Time Credential: token=[redacted]&ru=[redacted]
+
+       +CSingleIdentity::GetServiceToken(ServiceURI='http://Passport.NET/tb')@singleidentity.cpp_1593
+       -CSingleIdentity::GetServiceToken=0x0
+
+       +GetOneBoxSSLPort(wstrHost=login.live.com)@clientconfig.cpp_3989
+           Could not open passport registry key. 0x80070002@clientconfig.cpp_4008
+       -GetOneBoxSSLPort=0x0
+
+       Changed Host Name from login.live.com to: 127.0.0.1:8080.@singleidentity.cpp_2571
+       Final Web Auth URL is: https://127.0.0.1:8080/ppsecure/SHA1Auth.srf.@singleidentity.cpp_2604
+       One Time Credential: token=[redacted]&ru=[redacted]
+
    -CSingleIdentity::GetOneTimeCredential=0x0
-  Web Auth URL: https://127.0.0.1:8080/ppsecure/sha1auth.srf?lc=2060@ppcrl.cpp_995
-  Web Auth post data: token=[redacted]&ru=[redacted]
-  CExternalMemoryManager: Allocated 3264 bytes at 0x7ab44e8.@memorymanager.cpp_57
-  CExternalMemoryManager: Allocated 106 bytes at 0x2f19a48.@memorymanager.cpp_57
-  -IDCRL::GetWebAuthUrlEx=0x0
+
+    Web Auth URL: https://127.0.0.1:8080/ppsecure/sha1auth.srf?lc=2060@ppcrl.cpp_995
+    Web Auth post data: token=[redacted]&ru=[redacted]
+
+    CExternalMemoryManager: Allocated 3264 bytes at 0x7ab44e8.@memorymanager.cpp_57
+    CExternalMemoryManager: Allocated 106 bytes at 0x2f19a48.@memorymanager.cpp_57
+
+-IDCRL::GetWebAuthUrlEx=0x0
 ```
 
 
