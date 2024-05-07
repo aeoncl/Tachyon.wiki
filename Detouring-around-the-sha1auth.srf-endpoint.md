@@ -134,14 +134,6 @@ If we override this function, we can create our own sha1 URL.
 There are some drawbacks here, if we create an output string that points outides of msidcrl40's memory range, we get a beautiful crash, so we are limited by the size of the default URL that's in ppcrlconfig.dll, created by the original call to GetWebAuthUrlEx
 
 ```c++
-typedef HRESULT(__stdcall* GetWebAuthUrlEx_type)(VOID* hExternalIdentity, IDCRL_WEBAUTHOPTION dwFlags, LPCWSTR szTargetServiceUrl, LPCWSTR wszServicePolicy, LPCWSTR wszAdditionalPostParams, LPCWSTR* pszSHA1UrlOut, LPCWSTR* pszSHA1PostDataOut);
-
-
-GetWebAuthUrlEx_type og_GetWebAuthUrlEx = nullptr;
-
-og_GetWebAuthUrlEx = (GetWebAuthUrlEx_type)DetourFindFunction("msidcrl40.dll", "GetWebAuthUrlEx");
-DetourAttach(&(PVOID&)og_GetWebAuthUrlEx, hook_GetWebAuthUrlEx);
-
 HRESULT __stdcall hook_GetWebAuthUrlEx(VOID* hExternalIdentity, IDCRL_WEBAUTHOPTION dwFlags, LPCWSTR szTargetServiceUrl, LPCWSTR wszServicePolicy, LPCWSTR wszAdditionalPostParams, LPCWSTR* pszSHA1UrlOut, LPCWSTR* pszSHA1PostDataOut)
 {
 	LOGGER->Log(L"GetWebAuthUrlEx: szTargetServiceUrl: %s wszServicePolicy: %s wszAdditionalPostParams: %s", szTargetServiceUrl, wszServicePolicy, wszAdditionalPostParams);
