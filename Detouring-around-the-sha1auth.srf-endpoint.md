@@ -131,7 +131,7 @@ At the end of the strings you patch, finish with 0d0a and by 20s until the XML c
 
 Note: **With this approach, all users will need to cleanup their %AppData%\Microsoft\IdentityCRL\Production and %ProgramData%\Microsoft\IdentityCRL\production folders.**
 
-# Detouring GetWebAuthUrlEx from msidcrl40.dll
+## Detouring GetWebAuthUrlEx from msidcrl40.dll
 
 If we override this function, we can create our own sha1 URL.
 
@@ -172,7 +172,7 @@ HRESULT __stdcall hook_GetWebAuthUrlEx(VOID* hExternalIdentity, IDCRL_WEBAUTHOPT
 
 The advantages of this approach is that you have no client side modifications to do other than updating your detouring dll.
 
-# Detour the registry calls to the ExtendedProperties
+## Detour the registry calls to the ExtendedProperties
 
 This will only work if the ExtendedProperties for this Passport User exist in the registry (or if we detour the various registry functions to pretend it exists)
 
