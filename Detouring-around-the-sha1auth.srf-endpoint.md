@@ -36,4 +36,8 @@ So that makes all the secured URLs from the GUI dead links basically. which is s
 
 # Anatomy of the passportsha1auth URL
 
+The passportsha1auth URL is constructed in the following way and it's fully handled in the **msidcrl40.dll**: 
+
+
+ 1. When a passport first log-ins through WLM, if ticked the checkbox to remember the profile, 
 
