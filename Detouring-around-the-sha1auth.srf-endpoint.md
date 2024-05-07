@@ -95,9 +95,6 @@ We have multiple options to achieve this:
 The easiest way to achieve this is to serve our own ppcrlconfig.bin with the correct **passportsha1auth** and bypass it's security checks.
 This can be done with a [static patch](https://github.com/aeoncl/Tachyon/wiki/WLM-2009-(14.0)-Login-SSO-URL-retrieving-flow) or via Detouring.
 
-![image](https://github.com/aeoncl/Tachyon/assets/48886723/ca2e5b27-c6c0-49c1-9f7a-ada945229d4b)
-At the end of the string you patch, finish with 0d0a and by 20s until the XML closing tag
-
 The two things we need to detour are: 
 
 - WinVerifyTrustEx, for the signature checks
@@ -122,6 +119,11 @@ LSTATUS WINAPI hook_RegQueryValueExW(HKEY hkey, LPCWSTR lpValueName, LPDWORD lpR
     //TODO
 }
 ```
+
+Patch your ppcrlconfig.bin
+
+![image](https://github.com/aeoncl/Tachyon/assets/48886723/ca2e5b27-c6c0-49c1-9f7a-ada945229d4b)
+At the end of the strings you patch, finish with 0d0a and by 20s until the XML closing tag
 
 
 
