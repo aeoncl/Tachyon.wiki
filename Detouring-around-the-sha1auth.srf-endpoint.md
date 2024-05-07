@@ -125,6 +125,9 @@ Patch your ppcrlconfig.bin
 ![image](https://github.com/aeoncl/Tachyon/assets/48886723/ca2e5b27-c6c0-49c1-9f7a-ada945229d4b)
 At the end of the strings you patch, finish with 0d0a and by 20s until the XML closing tag
 
+Note: **With this approach, all users will need to cleanup their %AppData%\Microsoft\IdentityCRL\Production and %ProgramData%\Microsoft\IdentityCRL\production folders.**
+
+
 
 
 
