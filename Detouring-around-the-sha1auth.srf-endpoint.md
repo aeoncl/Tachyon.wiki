@@ -51,6 +51,8 @@ The **passportsha1auth** URL is constructed in the following way and it's fully 
  3. We can see the whole inner workings of this function in the IDCRL logs:
 
 ```logs
+//msotracelight logs.txt
+
 +IDCRL::GetWebAuthUrlEx(hExternalIdentity=0x2f180b8, dwFlags=0x0, szTargetServiceUrl=(null), szServicePolicy='?id=73625',szAdditionalPostParams=id=73625&ru=http%3A%2F%2F127.0.0.1%3A8080%2Fcircle%2Fcid-0009000000000001%2F&js=yes)@ppcrl.cpp_897
 
 GetIdentityFromExternalHandle mapped external identity 0x2f180b8 to 0x2f180b8.@identitystore.cpp_289
@@ -68,6 +70,7 @@ ResetExtendedError@singleidentity.cpp_3832
        -GetOneBoxSSLPort=0x0
 
   //Replacing URL from ppcrlconfig to url from user ExtendedProperties
+
        Changed Host Name from login.live.com to: 127.0.0.1:8080.@singleidentity.cpp_2571
        Final Web Auth URL is: https://127.0.0.1:8080/ppsecure/SHA1Auth.srf.@singleidentity.cpp_2604
        One Time Credential: token=[redacted]&ru=[redacted]
