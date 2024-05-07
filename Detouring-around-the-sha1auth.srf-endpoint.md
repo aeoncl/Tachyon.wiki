@@ -86,4 +86,19 @@ ResetExtendedError@singleidentity.cpp_3832
 -IDCRL::GetWebAuthUrlEx=0x0
 ```
 
+# How to override this URL
+
+We have multiple options to achieve this: 
+
+## Serving our own config
+
+The easiest way to achieve this is to serve our own ppcrlconfig.bin and bypass it's security checks.
+This can be done with a [static patch](https://github.com/aeoncl/Tachyon/wiki/WLM-2009-(14.0)-Login-SSO-URL-retrieving-flow) or via Detouring.
+
+
+
+
+
+
+
 
