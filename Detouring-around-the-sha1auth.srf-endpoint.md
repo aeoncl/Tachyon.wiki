@@ -46,3 +46,29 @@ The **passportsha1auth** URL is constructed in the following way and it's fully 
 
   if not, the URL is just fetched from the **ppcrlconfig.dll**
 
+ 2. When you click on a GUI element that opens a link like that, msnmsgr.exe calls the method **GetWebAuthUrlEx **from msidcrl40.dll. This method will construct the URL and the body of _/ppsercure/sha1auth.srf_ 
+
+ 3. We can see the whole inner workings of this function in the IDCRL logs:
+
+```
+<17872,31272,17:16:34:445>:  +IDCRL::GetWebAuthUrlEx(hExternalIdentity=0x2f180b8, dwFlags=0x0, szTargetServiceUrl=(null), szServicePolicy='?id=73625',szAdditionalPostParams=id=73625&ru=http%3A%2F%2F127.0.0.1%3A8080%2Fcircle%2Fcid-0009000000000001%2F&js=yes)@ppcrl.cpp_897
+<17872,31272,17:16:34:446>:  GetIdentityFromExternalHandle mapped external identity 0x2f180b8 to 0x2f180b8.@identitystore.cpp_289
+<17872,31272,17:16:34:447>:  ResetExtendedError@singleidentity.cpp_3832
+<17872,31272,17:16:34:447>:   +CSingleIdentity::GetOneTimeCredential(dwFlags=0x0, wcszTarget=(null), wcszPolicy=?id=73625, wcszAdditionalParams=id=73625&ru=http%3A%2F%2F127.0.0.1%3A8080%2Fcircle%2Fcid-0009000000000001%2F&js=yes)@singleidentity.cpp_2249
+<17872,31272,17:16:34:448>:    +CSingleIdentity::GetServiceToken(ServiceURI='http://Passport.NET/tb')@singleidentity.cpp_1593
+<17872,31272,17:16:34:448>:    -CSingleIdentity::GetServiceToken=0x0
+<17872,31272,17:16:34:448>:    +GetOneBoxSSLPort(wstrHost=login.live.com)@clientconfig.cpp_3989
+<17872,31272,17:16:34:449>:    Could not open passport registry key. 0x80070002@clientconfig.cpp_4008
+<17872,31272,17:16:34:449>:    -GetOneBoxSSLPort=0x0
+<17872,31272,17:16:34:449>:   Changed Host Name from login.live.com to: 127.0.0.1:8080.@singleidentity.cpp_2571
+<17872,31272,17:16:34:449>:   Final Web Auth URL is: https://127.0.0.1:8080/ppsecure/SHA1Auth.srf.@singleidentity.cpp_2604
+<17872,31272,17:16:34:450>:   One Time Credential: token=[redacted]&ru=[redacted]
+<17872,31272,17:16:34:454>:   -CSingleIdentity::GetOneTimeCredential=0x0
+<17872,31272,17:16:34:454>:  Web Auth URL: https://127.0.0.1:8080/ppsecure/sha1auth.srf?lc=2060@ppcrl.cpp_995
+<17872,31272,17:16:34:454>:  Web Auth post data: token=[redacted]&ru=[redacted]
+<17872,31272,17:16:34:457>:  CExternalMemoryManager: Allocated 3264 bytes at 0x7ab44e8.@memorymanager.cpp_57
+<17872,31272,17:16:34:457>:  CExternalMemoryManager: Allocated 106 bytes at 0x2f19a48.@memorymanager.cpp_57
+<17872,31272,17:16:34:458>:  -IDCRL::GetWebAuthUrlEx=0x0
+```
+
+
