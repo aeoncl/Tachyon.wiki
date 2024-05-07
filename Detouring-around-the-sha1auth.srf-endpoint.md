@@ -6,6 +6,8 @@ It takes as body an encoded string with multiple fields like token=blablablabla&
 
 If it's authorized, the server is gonna answer with a Location header and a 302 Found status code, this will cause a redirection to the desired URL.
 
+All of these explorations have been done through the [Tachyon-Detours reposistory](https://github.com/aeoncl/Tachyon-Detours)
+
 # Pre-requisites
 
 The documentation about **msicrl40.dll** and the loading of **ppcrlconfig.dll** can be useful: [see here](https://github.com/aeoncl/Tachyon/wiki/WLM-2009-(14.0)-Login-SSO-URL-retrieving-flow)
