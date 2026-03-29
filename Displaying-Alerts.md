@@ -64,7 +64,7 @@ Which will look like this:
 The TextXML node contains a single child node: **TP** with an **ID** attribute which can only be a number between **101** and **109**.
 
 This is due to the fact that the code tries to instantiate a DirectUI container by concatenating **ID** with the string `idTemplate`.
-The Alert UI containers are contained in a resource (952) in **msgsres.dll**. Those resources are in a binary format called **UIB** or [Microsoft Iris](https://github.com/ZuneDev/MicrosoftIris/tree/master/UIX/Microsoft/Iris). It's a bit weird because we know WLM uses the DirectUI library, but the file are not encoded in the DUID format. The **UIB** format used here (v5) is an older version than the one used in the Zune.
+The Alert UI containers are stored in a resource (952) of **msgsres.dll**. Those resources are in a binary format called **UIB** or [Microsoft Iris](https://github.com/ZuneDev/MicrosoftIris/tree/master/UIX/Microsoft/Iris). It's a bit weird because we know WLM uses the DirectUI library, but the file are not encoded in the DUID format. The **UIB** format used here (v5) is an older version than the one used in the Zune.
 
 This UIB resource file contains the 9 layouts that we can use in our notifications.
 
