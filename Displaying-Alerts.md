@@ -71,7 +71,7 @@ This UIB resource file contains the 9 layouts that we can use in our notificatio
 ## idTemplate Layouts
 *This section has been AI generated*
 
-### idTemplate101 (389 bytes)
+### idTemplate101
 **Unique strings:** layout, background, E1, I1, L1, Padding, layoutpos, I2, padding, I3, Layout, T1, YScrollable, Active
 
 A scrollable panel with background image, padded inner content, and layout management.
@@ -110,7 +110,7 @@ A scrollable panel with background image, padded inner content, and layout manag
 
 ---
 
-### idTemplate102 (576 bytes)
+### idTemplate102
 **Unique strings:** E2, T2, content, foreground, L2, I4, Blendmode
 
 A content panel with foreground color, blending mode, and additional layout layer.
@@ -145,7 +145,7 @@ A content panel with foreground color, blending mode, and additional layout laye
 
 ---
 
-### idTemplate103 (620 bytes)
+### idTemplate103
 **Unique strings:** T3
 
 Largest non-109 template. Combines elements from templates 101 and 102 — a full scrollable 
@@ -196,7 +196,7 @@ content panel with background, foreground, blend mode, and additional text eleme
 
 ---
 
-### idTemplate104 (330 bytes)
+### idTemplate104
 Compact template. No unique strings — reuses layout/background/content from shared pool.
 
 ```xml
@@ -228,7 +228,7 @@ Compact template. No unique strings — reuses layout/background/content from sh
 
 ---
 
-### idTemplate105 (517 bytes)
+### idTemplate105
 Mid-size template with foreground and scrolling.
 
 ```xml
@@ -270,7 +270,7 @@ Mid-size template with foreground and scrolling.
 
 ---
 
-### idTemplate106 (561 bytes)
+### idTemplate106
 Rich panel — like 105 but with additional text elements.
 
 ```xml
@@ -315,7 +315,7 @@ Rich panel — like 105 but with additional text elements.
 
 ---
 
-### idTemplate107 (294 bytes)
+### idTemplate107
 Smallest template — minimal panel with just background and layout, no text or scroll.
 
 ```xml
@@ -342,7 +342,7 @@ Smallest template — minimal panel with just background and layout, no text or 
 
 ---
 
-### idTemplate108 (481 bytes)
+### idTemplate108
 Medium-complexity panel with content and blending.
 
 ```xml
