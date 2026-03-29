@@ -1,6 +1,6 @@
 MSN Alerts and later Windows Live Alerts was a service that allowed you to subscribe to notifications and get alerts. [see Wikipedia](https://en.wikipedia.org/wiki/Windows_Live_Alerts)
 
-MSN & WLM were compatible with those alerts and showed them as toast notifications.
+MSN & WLM are compatible with those alerts and show them as toast notifications.
 
 ## Alerts we know about
 
