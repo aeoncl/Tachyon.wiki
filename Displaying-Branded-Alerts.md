@@ -482,7 +482,7 @@ It has three attributes:
 - If the icon attribute is missing, no images will be downloaded. This is a bug of the client i believe. You can put an empty string or any value and then they'll render (yup, i totally lost hours because of this :))))) )
 - If the icon attribute ends with _32x32.png, the client will replace that with _48x32.png
 - If the icon attribute is not an url, it will concatenate the domain from the siteurl. Only the domain, not the path parameters :DDDDD
- * For example: if you have a siteid: `http://pingu/nootnoot` and an icon `icon.png`, it will try to load `http://pingu/icon.png`
+ * For example: if you have a siteurl: `http://pingu/nootnoot` and an icon `icon.png`, it will try to load `http://pingu/icon.png`
 - If the icon attribute is more than 48x48px, it will get replaced by a bell icon
 
 
