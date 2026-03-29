@@ -432,7 +432,7 @@ Largest template — full composite with all elements, scrolling, and multiple t
 </UI>
 ```
 
-## Notification XML nodes
+## TP XML nodes
 Here are the Tags available to fill the layouts:
 
 ### Element - E
