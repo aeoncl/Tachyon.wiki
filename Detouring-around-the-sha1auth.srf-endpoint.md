@@ -96,7 +96,7 @@ ResetExtendedError@singleidentity.cpp_3832
 
 We have multiple options to achieve this: 
 
-## Serving our own config
+## Option 1: Serving our own config
 
 The easiest way to achieve this is to serve our own ppcrlconfig.bin with the correct **passportsha1auth** and bypass it's security checks.
 This can be done with a [static patch](https://github.com/aeoncl/Tachyon/wiki/WLM-2009-(14.0)-Login-SSO-URL-retrieving-flow) or via Detouring.
@@ -151,7 +151,7 @@ At the end of the strings you patch, finish with 0d0a and by 20s until the XML c
 
 Note: **With this approach, all users will need to cleanup their %AppData%\Microsoft\IdentityCRL\Production and %ProgramData%\Microsoft\IdentityCRL\production folders.**
 
-## Detouring GetWebAuthUrlEx from msidcrl40.dll
+## Option 2: Detouring GetWebAuthUrlEx from msidcrl40.dll (The best imo)
 
 If we override this function, we can create our own sha1 URL.
 
@@ -192,7 +192,7 @@ HRESULT __stdcall hook_GetWebAuthUrlEx(VOID* hExternalIdentity, IDCRL_WEBAUTHOPT
 
 The advantages of this approach is that you have no client side modifications to do other than updating your detouring dll.
 
-## Detour the registry calls to the ExtendedProperties
+## Option 3: Detour the registry calls to the ExtendedProperties
 
 This will only work if the ExtendedProperties for this Passport User exist in the registry (or if we detour the various registry functions to pretend it exists)
 
