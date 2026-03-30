@@ -433,9 +433,9 @@ Largest template — full composite with all elements, scrolling, and multiple t
 ```
 
 ## TP XML nodes
-Here are the Tags available to fill the layouts:
+Here are the nodes available to fill the layouts:
 
-### Element - E
+### [E](https://www.youtube.com/watch?v=vfy2Ss50cEM) - Element
 The E node represents a container.
 It has two attributes:
 | Attribute | Description        | Value    |
@@ -443,7 +443,7 @@ It has two attributes:
 |     F     |  Foreground Color  | AABBGGRR |
 |     B     |  Background Color  | AABBGGRR |
 
-### Image - I
+### I - Image
 The I node renders an image from an URL.
 It has two attributes:
 | Attribute | Description        | Value    |
@@ -453,7 +453,7 @@ It has two attributes:
 
 \**note: This URL goes through a validation to see if it starts with http or https in WLM 14*
 
-### Link - L
+### L - [Link](https://youtu.be/EnA07FaysIE)
 The L node renders a clickable text field.
 It has four attributes:
 | Attribute | Description        | Value    |
@@ -463,7 +463,7 @@ It has four attributes:
 |     F     |  Foreground Color  | AABBGGRR |
 |     B     |  Background Color  | AABBGGRR |
 
-### Text - T
+### T - Text
 The T node renders a text field.
 It has three attributes:
 | Attribute | Description        | Value    |
